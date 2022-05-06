@@ -90,3 +90,42 @@ def decode_subclass_recursive(superclass: type):
 
     return decode_object_contains_dataclass
 ```
+
+
+```
+import dataclasses
+
+from dataclasses_json import dataclass_json
+from typing import List
+
+from dataclasses_json_typed.dataclasses_json_typed import dataclass_json_typed_subclass
+
+
+@dataclass_json
+@dataclasses.dataclass
+class MySuperClass:
+    pass
+
+
+@dataclass_json_typed_subclass(type_in_json='MySubClass')
+@dataclass_json
+@dataclasses.dataclass
+class MySubClass(MySuperClass):
+    myInt: int
+
+
+@dataclass_json
+@dataclasses.dataclass
+class MySuperClassContainer:
+    values: List[MySuperClass]
+
+
+class TestDataclassJsonSerde:
+    def test_serde_with_superclass_subclass(self):
+        subclass = MySuperClassContainer(values=[MySubClass(myInt=1)])
+        subclass_dict = subclass.to_dict()
+        subclass_deserialized = MySuperClassContainer.from_dict(subclass_dict)
+        assert subclass == subclass_deserialized
+        assert isinstance(subclass_deserialized, MySuperClassContainer)
+
+```
