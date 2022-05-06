@@ -1,5 +1,5 @@
 Welcome to the dataclasses-json wiki!
-
+```
 import typing
 from dataclasses import field
 from dataclasses import make_dataclass
@@ -89,3 +89,4 @@ def decode_subclass_recursive(superclass: type):
             return obj
 
     return decode_object_contains_dataclass
+```
